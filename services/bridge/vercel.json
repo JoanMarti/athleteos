@@ -9,5 +9,7 @@
   ],
   "regions": [
     "fra1"
-  ]
+  ],
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build"
 }

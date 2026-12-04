@@ -2,7 +2,7 @@
   "name": "unisono-bridge",
   "version": "0.1.0",
   "private": true,
-  "description": "Un\u00edsono: conector independiente Fitbit (Google Health API) <-> Suunto Cloud API",
+  "description": "Unísono: conector independiente Fitbit (Google Health API) <-> Suunto Cloud API",
   "scripts": {
     "dev": "next dev -p 3100",
     "build": "node scripts/migrate.mjs && next build",
@@ -36,5 +36,6 @@
     "tailwindcss": "^4.3.5",
     "typescript": "5.9",
     "vitest": "^5.1.2"
-  }
+  },
+  "packageManager": "npm@10.9.9"
 }
