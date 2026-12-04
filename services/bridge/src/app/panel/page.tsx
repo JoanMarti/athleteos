@@ -22,7 +22,7 @@ function copyStatus(source: "google" | "suunto", status: string | undefined, has
     case "skipped_duplicate":
       return { text: `Ya estaba en ${OTHER[source]}`, cls: "text-muted" };
     case "error":
-      return { text: "No se pudo copiar: lo reintentamos cada hora", cls: "text-bad" };
+      return { text: "No se pudo copiar: lo reintentamos mañana o al pulsar Sincronizar ahora", cls: "text-bad" };
     default:
       return { text: "Pendiente", cls: "text-muted" };
   }

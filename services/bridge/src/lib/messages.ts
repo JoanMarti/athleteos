@@ -6,7 +6,7 @@ export const MESSAGES: Record<string, { tone: "ok" | "error" | "info"; text: str
   suunto_desconectado: { tone: "ok", text: "Suunto desconectado. Ya no copiamos entrenos en ninguna dirección." },
   cuenta_borrada: { tone: "ok", text: "Cuenta borrada. Hemos revocado los permisos y eliminado tus datos." },
   espera: { tone: "info", text: "Acabas de sincronizar. Puedes volver a hacerlo dentro de 5 minutos." },
-  parcial: { tone: "info", text: "Una de las cuentas no respondió. Lo volveremos a intentar en la próxima hora." },
+  parcial: { tone: "info", text: "Una de las cuentas no respondió. Lo volveremos a intentar en la próxima sincronización." },
   google_cancelado: { tone: "error", text: "No se conectó Google porque cancelaste el permiso. Vuelve a intentarlo cuando quieras." },
   google_permisos: { tone: "error", text: "Faltan permisos de Google Health. Vuelve a conectar y deja marcadas todas las casillas." },
   google_estado: { tone: "error", text: "La sesión de conexión caducó. Vuelve a pulsar Conectar Google." },

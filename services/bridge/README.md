@@ -14,7 +14,7 @@ Reglas de seguridad de datos:
 - **Anti-bucle:** cada copia queda en `sync_links`. Los entrenos que escribimos en Google llevan `[suunto:<workoutKey>]` en las notas, y los que subimos a Suunto se emparejan por hora de inicio. Ninguno vuelve a su origen.
 - **Duplicados:** si un entreno se solapa más del 50 % con otro de la otra plataforma (llevabas los dos relojes), no se copia.
 - **Webhooks rápidos:** se validan (HMAC de Suunto, secreto `Authorization` de Google), se guardan en `webhook_events` y se procesan después de responder. Suunto exige responder en menos de 2 s.
-- **Red de seguridad:** un cron cada hora reintenta la cola y repasa los últimos 2 días de cada usuario.
+- **Red de seguridad:** un cron diario (05:17 UTC; el plan Hobby de Vercel solo permite uno al día) reintenta la cola y repasa los últimos 2 días de cada usuario. El botón "Sincronizar ahora" del panel hace lo mismo para un usuario.
 
 ## Stack
 
@@ -76,7 +76,7 @@ curl -X POST "https://health.googleapis.com/v4/projects/PROJECT_NUMBER/subscribe
 
 ## Despliegue (Vercel)
 
-- Crea un proyecto nuevo con **Root Directory = `services/bridge`**. El `vercel.json` de esta carpeta fija la región `fra1` (UE) y el cron horario `/api/cron/sync`.
+- Crea un proyecto nuevo con **Root Directory = `services/bridge`**. El `vercel.json` de esta carpeta fija la región `fra1` (UE) y el cron diario `/api/cron/sync`.
 - Añade todas las variables de `.env.example`. Vercel envía `Authorization: Bearer CRON_SECRET` al cron.
 - Base de datos en la UE (Neon, Supabase o similar) y `npm run db:migrate` contra ella.
 
