@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+/*
+  Unísono — dos señales, una lectura.
+  Índigo = la noche (sueño, recuperación, Fitbit). Ámbar = el esfuerzo (entreno, Suunto).
+*/
+@theme {
+  --color-ink: #14202b;
+  --color-fog: #eef2f0;
+  --color-night: #3b4a8c;
+  --color-night-soft: #d9ddef;
+  --color-effort: #f2a541;
+  --color-effort-deep: #a8620b;
+  --color-muted: #56636b;
+  --color-line: #c9d2d0;
+  --color-good: #2f7d5b;
+  --color-bad: #b3412c;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-fog);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variation-settings: "wdth" 100;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-effort);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-night);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@utility display {
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+@utility wide {
+  font-variation-settings: "wdth" 115;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trace-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 2.4s cubic-bezier(0.6, 0, 0.2, 1) 0.2s forwards;
+  }
+  .trace-draw-late {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 2s cubic-bezier(0.6, 0, 0.2, 1) 1.4s forwards;
+  }
+  .fade-late {
+    opacity: 0;
+    animation: fade 0.6s ease-out 3s forwards;
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fade {
+  to {
+    opacity: 1;
+  }
+}
