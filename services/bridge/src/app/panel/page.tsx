@@ -6,6 +6,7 @@ import { pickMessage } from "@/lib/messages";
 import { panelData } from "@/lib/panel-data";
 import { SPORT_LABEL_ES, type Sport } from "@/lib/sports";
 import { currentUser } from "@/lib/user";
+import { suuntoEnabled } from "@/env";
 
 export const dynamic = "force-dynamic";
 
@@ -69,7 +70,14 @@ export default async function Panel({ searchParams }: { searchParams: Promise<Re
       <div className="mt-8">
         <Notice msg={msg} />
         {!user.suunto && (
-          <Notice msg={{ tone: "info", text: "Falta conectar Suunto: hasta entonces solo vemos tus datos de Fitbit." }} />
+          <Notice
+            msg={{
+              tone: "info",
+              text: suuntoEnabled()
+                ? "Falta conectar Suunto: hasta entonces solo vemos tus datos de Fitbit."
+                : "La conexión con Suunto llegará cuando tengamos acceso a su API. Mientras tanto ves aquí tus datos de Fitbit.",
+            }}
+          />
         )}
       </div>
 
@@ -168,7 +176,7 @@ export default async function Panel({ searchParams }: { searchParams: Promise<Re
             <br />
             Suunto: {user.suunto ? user.suunto.externalUserId : "sin conectar"}
           </p>
-          {!user.suunto && (
+          {!user.suunto && suuntoEnabled() && (
             <Link href="/conectar" className="mt-3 inline-block text-sm font-semibold underline">
               Conectar Suunto
             </Link>

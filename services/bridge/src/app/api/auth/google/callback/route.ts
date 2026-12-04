@@ -1,4 +1,7 @@
 import { and, eq, ne } from "drizzle-orm";
+import { after } from "next/server";
+import { suuntoEnabled } from "@/env";
+import { syncUser } from "@/lib/sync/run";
 import { db, schema } from "@/db";
 import { safeEqual } from "@/lib/crypto";
 import { redirectTo } from "@/lib/guard";
@@ -58,7 +61,9 @@ export async function GET(req: Request) {
       scopes: tok.scope,
     });
     await createSession(user.id);
-    return redirectTo("/conectar", { ok: "google" });
+    // Primera lectura de los últimos 14 días en segundo plano.
+    after(() => syncUser(user.id, 14).catch((e) => console.error("[sync inicial google]", e)));
+    return suuntoEnabled() ? redirectTo("/conectar", { ok: "google" }) : redirectTo("/panel", { ok: "google_solo" });
   } catch (err) {
     console.error("[google callback]", err);
     return redirectTo("/conectar", { error: "google_fallo" });

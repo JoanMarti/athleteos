@@ -13,10 +13,12 @@ const schema = z.object({
   GOOGLE_CLIENT_ID: z.string().min(1),
   GOOGLE_CLIENT_SECRET: z.string().min(1),
   GOOGLE_WEBHOOK_SECRET: z.string().min(8),
-  SUUNTO_CLIENT_ID: z.string().min(1),
-  SUUNTO_CLIENT_SECRET: z.string().min(1),
-  SUUNTO_SUBSCRIPTION_KEY: z.string().min(1),
-  SUUNTO_NOTIFICATION_SECRET: z.string().min(1),
+  // Suunto es opcional mientras no llegue el acceso a API Zone: sin estas claves,
+  // Unísono funciona solo con Google y el paso de Suunto aparece como "próximamente".
+  SUUNTO_CLIENT_ID: z.string().default(""),
+  SUUNTO_CLIENT_SECRET: z.string().default(""),
+  SUUNTO_SUBSCRIPTION_KEY: z.string().default(""),
+  SUUNTO_NOTIFICATION_SECRET: z.string().default(""),
 });
 
 export type Env = z.infer<typeof schema>;
@@ -40,6 +42,16 @@ export function isConfigured(): boolean {
   try {
     env();
     return true;
+  } catch {
+    return false;
+  }
+}
+
+/** ¿Hay credenciales de Suunto API Zone? */
+export function suuntoEnabled(): boolean {
+  try {
+    const e = env();
+    return !!(e.SUUNTO_CLIENT_ID && e.SUUNTO_CLIENT_SECRET && e.SUUNTO_SUBSCRIPTION_KEY && e.SUUNTO_NOTIFICATION_SECRET);
   } catch {
     return false;
   }

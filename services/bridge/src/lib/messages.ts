@@ -1,6 +1,7 @@
 /** Mensajes que mostramos tras una redirección (?error= / ?ok= / ?aviso=). */
 export const MESSAGES: Record<string, { tone: "ok" | "error" | "info"; text: string }> = {
   google: { tone: "ok", text: "Cuenta de Google conectada. Ahora conecta Suunto." },
+  google_solo: { tone: "ok", text: "Cuenta de Google conectada. Estamos trayendo tus últimos 14 días de Fitbit; recarga en un minuto." },
   suunto: { tone: "ok", text: "Suunto conectado. Estamos trayendo tus últimos 14 días." },
   sync: { tone: "ok", text: "Sincronización completada." },
   suunto_desconectado: { tone: "ok", text: "Suunto desconectado. Ya no copiamos entrenos en ninguna dirección." },

@@ -1,6 +1,6 @@
 import { after } from "next/server";
 import { db, schema } from "@/db";
-import { env } from "@/env";
+import { env, suuntoEnabled } from "@/env";
 import { sha256Hex, verifySuuntoSignature } from "@/lib/crypto";
 import { processEvent } from "@/lib/sync/run";
 
@@ -11,6 +11,7 @@ export const dynamic = "force-dynamic";
  * firma, guardamos el evento y lo procesamos después de responder.
  */
 export async function POST(req: Request) {
+  if (!suuntoEnabled()) return new Response("Suunto no configurado", { status: 503 });
   const raw = await req.text();
   if (!verifySuuntoSignature(raw, req.headers.get("x-hmac-sha256-signature"), env().SUUNTO_NOTIFICATION_SECRET)) {
     return new Response("Firma no válida", { status: 401 });

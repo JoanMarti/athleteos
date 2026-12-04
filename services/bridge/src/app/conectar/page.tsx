@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Notice } from "@/components/Notice";
 import { pickMessage } from "@/lib/messages";
 import { currentUser } from "@/lib/user";
+import { suuntoEnabled } from "@/env";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +41,7 @@ export default async function Conectar({ searchParams }: { searchParams: Promise
   const msg = pickMessage(await searchParams);
   const googleOk = !!user?.google;
   const suuntoOk = !!user?.suunto;
+  const suuntoReady = suuntoEnabled();
 
   return (
     <main className="mx-auto max-w-3xl px-5 pt-8 sm:px-8">
@@ -77,7 +79,10 @@ export default async function Conectar({ searchParams }: { searchParams: Promise
               : "Inicia sesión en Suunto y autoriza a Unísono a leer tus entrenos y sueño y a subir entrenos nuevos."
           }
         >
-          {!suuntoOk &&
+          {!suuntoOk && !suuntoReady && (
+            <span className="text-sm text-muted">Próximamente: estamos esperando el acceso a la API de Suunto.</span>
+          )}
+          {!suuntoOk && suuntoReady &&
             (googleOk ? (
               <a href="/api/auth/suunto" className="rounded-full bg-effort px-6 py-3 font-bold text-ink hover:bg-[#f5b65f]">
                 Conectar Suunto
