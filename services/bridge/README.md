@@ -38,7 +38,7 @@ cd services/bridge
 npm install
 cp .env.example .env.local        # rellena los valores (ver abajo)
 docker compose -f ../../infra/docker-compose.yml up -d postgres   # o cualquier PostgreSQL
-DATABASE_URL=... npm run db:migrate
+DATABASE_URL=... npm run db:migrate   # en Vercel se aplica solo en cada build
 npm run dev                       # http://localhost:3100
 ```
 
