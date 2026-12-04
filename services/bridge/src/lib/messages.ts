@@ -11,6 +11,10 @@ export const MESSAGES: Record<string, { tone: "ok" | "error" | "info"; text: str
   google_permisos: { tone: "error", text: "Faltan permisos de Google Health. Vuelve a conectar y deja marcadas todas las casillas." },
   google_estado: { tone: "error", text: "La sesión de conexión caducó. Vuelve a pulsar Conectar Google." },
   google_fallo: { tone: "error", text: "Google no completó la conexión. Vuelve a intentarlo en unos minutos." },
+  no_configurado: {
+    tone: "error",
+    text: "El servicio todavía no está configurado: faltan las claves de Google y Suunto en el servidor. Inténtalo más tarde.",
+  },
   primero_google: { tone: "error", text: "Conecta primero tu cuenta de Google." },
   suunto_cancelado: { tone: "error", text: "No se conectó Suunto porque cancelaste el permiso." },
   suunto_estado: { tone: "error", text: "La sesión de conexión caducó. Vuelve a pulsar Conectar Suunto." },

@@ -35,6 +35,16 @@ export function env(): Env {
   return cached;
 }
 
+/** ¿Están todas las variables? Sirve para mostrar un aviso en vez de un error 500. */
+export function isConfigured(): boolean {
+  try {
+    env();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Para pruebas: permite reiniciar la caché tras cambiar process.env. */
 export function resetEnvCache() {
   cached = null;
