@@ -14,7 +14,7 @@ export const MESSAGES: Record<string, { tone: "ok" | "error" | "info"; text: str
   google_fallo: { tone: "error", text: "Google no completó la conexión. Vuelve a intentarlo en unos minutos." },
   no_configurado: {
     tone: "error",
-    text: "El servicio todavía no está configurado: faltan las claves de Google y Suunto en el servidor. Inténtalo más tarde.",
+    text: "El servicio todavía no está configurado: faltan las claves de Google en el servidor (Vercel). Inténtalo más tarde.",
   },
   primero_google: { tone: "error", text: "Conecta primero tu cuenta de Google." },
   suunto_cancelado: { tone: "error", text: "No se conectó Suunto porque cancelaste el permiso." },
